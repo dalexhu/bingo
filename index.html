@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中文学习游戏 - 快乐学中文</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 快乐学中文</h1>
+            <p class="subtitle">一起来学习中文吧！</p>
+        </header>
+
+        <div class="game-selector">
+            <button class="game-btn" data-game="match">🔍 单词匹配</button>
+            <button class="game-btn" data-game="memory">🧠 记忆翻牌</button>
+            <button class="game-btn" data-game="category">📚 单词分类</button>
+            <button class="game-btn" data-game="bingo">🎯 中文Bingo</button>
+        </div>
+
+        <!-- 单词匹配游戏 -->
+        <div id="match-game" class="game-panel hidden">
+            <h2>🔍 单词匹配游戏</h2>
+            <div class="score-board">
+                <span>得分: <span id="match-score">0</span></span>
+                <span>正确: <span id="match-correct">0</span></span>
+            </div>
+            <div class="question-area">
+                <div class="question-word-container">
+                    <div class="question-word" id="match-question"></div>
+                    <button class="speak-btn" id="match-speak-btn" onclick="speakCurrentQuestion()" title="点击听发音">🔊</button>
+                </div>
+                <div class="options-grid" id="match-options"></div>
+            </div>
+            <div class="feedback" id="match-feedback"></div>
+            <button class="btn-primary" onclick="startMatchGame()">开始游戏</button>
+        </div>
+
+        <!-- 记忆翻牌游戏 -->
+        <div id="memory-game" class="game-panel hidden">
+            <h2>🧠 记忆翻牌游戏</h2>
+            <div class="score-board">
+                <span>翻牌次数: <span id="memory-flips">0</span></span>
+                <span>配对: <span id="memory-pairs">0</span></span>
+            </div>
+            <div class="memory-grid" id="memory-grid"></div>
+            <button class="btn-primary" onclick="startMemoryGame()">开始游戏</button>
+        </div>
+
+        <!-- 单词分类游戏 -->
+        <div id="category-game" class="game-panel hidden">
+            <h2>📚 单词分类游戏</h2>
+            <div class="score-board">
+                <span>得分: <span id="category-score">0</span></span>
+            </div>
+            <div class="category-area">
+                <div class="categories" id="categories"></div>
+                <div class="words-to-sort" id="words-to-sort"></div>
+            </div>
+            <button class="btn-primary" onclick="startCategoryGame()">开始游戏</button>
+        </div>
+
+        <!-- Bingo游戏 -->
+        <div id="bingo-game" class="game-panel hidden">
+            <h2>🎯 中文Bingo游戏</h2>
+            <div class="score-board">
+                <span>已选: <span id="bingo-selected">0</span></span>
+            </div>
+            <div class="bingo-container">
+                <div class="bingo-grid" id="bingo-grid"></div>
+            </div>
+            <div class="called-words" id="called-words"></div>
+            <button class="btn-primary" onclick="startBingoGame()">开始游戏</button>
+            <button class="btn-secondary" onclick="callNextWord()">叫下一个词</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
